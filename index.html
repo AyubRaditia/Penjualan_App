@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Online Modern</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+<body class="bg-gray-50 font-sans overflow-x-hidden">
+
+    <!-- Animated Background -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+        <div class="absolute top-40 left-40 w-80 h-80 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-40 transition-all duration-300" id="header">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                <h1 class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent transform hover:scale-105 transition-transform cursor-pointer">TokoKu</h1>
+                
+                <!-- Search Bar -->
+                <div class="relative w-full sm:w-auto flex-grow max-w-md">
+                    <input type="text" id="search-input" placeholder="Cari produk..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <!-- Admin Button -->
+                    <a href="login.html" class="relative p-2 text-gray-600 hover:text-indigo-600 transition-all transform hover:scale-110" title="Login Admin">
+                        <i class="fas fa-user-shield text-2xl"></i>
+                    </a>
+                    
+                    <!-- Cart Button -->
+                    <div class="relative">
+                        <button id="cart-button" class="relative p-2 text-gray-600 hover:text-indigo-600 transition-all transform hover:scale-110">
+                            <i id="cart-icon" class="fas fa-shopping-cart text-2xl"></i>
+                            <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-20"></div>
+        <div class="container mx-auto px-4 py-16 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4" data-aos="fade-up">Temukan Produk Terbaikmu</h2>
+            <p class="text-lg md:text-xl mb-8 opacity-90" data-aos="fade-up" data-aos-delay="200">Koleksi terbaru dengan kualitas premium</p>
+            <a href="#product-grid" class="bg-white text-indigo-600 font-bold py-3 px-8 rounded-full hover:bg-gray-100 transition-all transform hover:scale-105 shadow-lg ripple" data-aos="fade-up" data-aos-delay="400">
+                Belanja Sekarang
+            </a>
+        </div>
+        
+        <!-- Animated Wave Shape -->
+        <div class="absolute bottom-0 left-0 w-full">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="#F9FAFB"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-4 md:p-8 relative z-10">
+        <!-- Category Filter -->
+        <div class="mb-8 flex flex-wrap gap-2 justify-center" id="category-filter" data-aos="fade-up">
+            <button class="category-btn active px-4 py-2 rounded-full text-sm font-semibold bg-indigo-600 text-white transition-all transform hover:scale-105" data-category="all">Semua</button>
+            <!-- Kategori akan dimasukkan oleh JavaScript -->
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Skeleton Loader -->
+            <div class="skeleton-loader bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-gray-300 h-48 animate-pulse"></div>
+                <div class="p-4">
+                    <div class="h-4 bg-gray-300 rounded w-1/4 mb-2 animate-pulse"></div>
+                    <div class="h-6 bg-gray-300 rounded w-full mb-4 animate-pulse"></div>
+                    <div class="h-6 bg-gray-300 rounded w-1/2 animate-pulse"></div>
+                </div>
+            </div>
+            <!-- Tambahkan lebih banyak skeleton loader -->
+            <div class="skeleton-loader bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-gray-300 h-48 animate-pulse"></div>
+                <div class="p-4">
+                    <div class="h-4 bg-gray-300 rounded w-1/4 mb-2 animate-pulse"></div>
+                    <div class="h-6 bg-gray-300 rounded w-full mb-4 animate-pulse"></div>
+                    <div class="h-6 bg-gray-300 rounded w-1/2 animate-pulse"></div>
+                </div>
+            </div>
+             <div class="skeleton-loader bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-gray-300 h-48 animate-pulse"></div>
+                <div class="p-4">
+                    <div class="h-4 bg-gray-300 rounded w-1/4 mb-2 animate-pulse"></div>
+                    <div class="h-6 bg-gray-300 rounded w-full mb-4 animate-pulse"></div>
+                    <div class="h-6 bg-gray-300 rounded w-1/2 animate-pulse"></div>
+                </div>
+            </div>
+             <div class="skeleton-loader bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-gray-300 h-48 animate-pulse"></div>
+                <div class="p-4">
+                    <div class="h-4 bg-gray-300 rounded w-1/4 mb-2 animate-pulse"></div>
+                    <div class="h-6 bg-gray-300 rounded w-full mb-4 animate-pulse"></div>
+                    <div class="h-6 bg-gray-300 rounded w-1/2 animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error-message" class="hidden text-center bg-red-100 text-red-700 p-4 rounded-lg mt-8 transform transition-all hover:scale-105">
+            <p>Gagal memuat produk. Silakan coba lagi nanti.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16 relative z-10">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <h3 class="text-xl font-bold mb-4 md:mb-0 transform hover:scale-105 transition-transform cursor-pointer">TokoKu</h3>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-indigo-400 transition-all transform hover:scale-110 hover:-translate-y-1"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-indigo-400 transition-all transform hover:scale-110 hover:-translate-y-1"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-indigo-400 transition-all transform hover:scale-110 hover:-translate-y-1"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400">
+                <p>&copy; 2024 TokoKu. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300">
+            <div class="p-4 sm:p-6">
+                <div class="flex justify-between items-center pb-3 border-b">
+                    <h3 class="text-xl font-semibold text-gray-900" id="modal-title">Detail Produk</h3>
+                    <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600 transition-all transform hover:rotate-90 duration-300">
+                        <i class="fas fa-times fa-lg"></i>
+                    </button>
+                </div>
+                <div class="mt-4 md:flex md:space-x-6">
+                    <div class="md:w-1/2 flex-shrink-0">
+                        <div class="relative overflow-hidden rounded-lg">
+                            <img id="modal-image" src="https://placehold.co/400x400" alt="Product Image" class="w-full h-auto object-contain max-h-80 transform transition-transform duration-500 hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                    </div>
+                    <div class="mt-4 md:mt-0 md:w-1/2">
+                        <span id="modal-category" class="text-sm bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full font-medium">Kategori</span>
+                        <h4 class="text-2xl font-bold text-gray-800 my-2" id="modal-product-name">Nama Produk</h4>
+                        <p class="text-3xl font-light text-indigo-600 mb-4" id="modal-price">Rp 0</p>
+                        <p class="text-gray-600 text-sm leading-relaxed" id="modal-description">Deskripsi produk akan muncul di sini.</p>
+                        <div class="mt-4 flex items-center">
+                            <label class="text-gray-700 mr-2 font-medium">Jumlah:</label>
+                            <div class="flex items-center border border-gray-300 rounded-lg overflow-hidden">
+                                <button id="decrease-quantity" class="px-3 py-1 text-gray-600 hover:bg-gray-100 transition-colors">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" id="product-quantity" value="1" min="1" class="w-12 text-center border-0 focus:outline-none">
+                                <button id="increase-quantity" class="px-3 py-1 text-gray-600 hover:bg-gray-100 transition-colors">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button id="modal-add-to-cart" class="mt-6 w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg ripple flex items-center justify-center space-x-2">
+                            <i class="fas fa-cart-plus"></i>
+                            <span>Tambah ke Keranjang</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300">
+            <div class="p-4 sm:p-6">
+                <div class="flex justify-between items-center pb-3 border-b">
+                    <h3 class="text-xl font-semibold text-gray-900">Keranjang Belanja</h3>
+                    <button id="closeCartBtn" class="text-gray-400 hover:text-gray-600 transition-all transform hover:rotate-90 duration-300">
+                        <i class="fas fa-times fa-lg"></i>
+                    </button>
+                </div>
+                <div class="mt-4">
+                    <div id="cart-items" class="space-y-4">
+                        <!-- Item keranjang akan dimasukkan di sini oleh JavaScript -->
+                    </div>
+                    <div id="cart-empty" class="text-center py-8 hidden">
+                        <i class="fas fa-shopping-cart text-gray-300 text-5xl mb-4 animate-bounce"></i>
+                        <p class="text-gray-500">Keranjang belanja Anda kosong</p>
+                    </div>
+                    <div id="cart-summary" class="mt-6 border-t pt-4">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-lg font-semibold">Total:</span>
+                            <span id="cart-total" class="text-2xl font-bold text-indigo-600">Rp 0</span>
+                        </div>
+                        <button id="checkout-btn" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg ripple">
+                            Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300">
+            <div class="p-4 sm:p-6">
+                <div class="flex justify-between items-center pb-3 border-b">
+                    <h3 class="text-xl font-semibold text-gray-900">Checkout</h3>
+                    <button id="closeCheckoutBtn" class="text-gray-400 hover:text-gray-600 transition-all transform hover:rotate-90 duration-300">
+                        <i class="fas fa-times fa-lg"></i>
+                    </button>
+                </div>
+                <div class="mt-4">
+                    <div id="order-summary" class="mb-6">
+                        <!-- Ringkasan order akan dimasukkan di sini oleh JavaScript -->
+                    </div>
+                    <form id="checkout-form">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="name">Nama Lengkap</label>
+                            <input class="shadow appearance-none border rounded-lg w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all" id="name" type="text" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="email">Email</label>
+                            <input class="shadow appearance-none border rounded-lg w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all" id="email" type="email" placeholder="Email" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="phone">Nomor Telepon</label>
+                            <input class="shadow appearance-none border rounded-lg w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all" id="phone" type="tel" placeholder="Nomor Telepon" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="address">Alamat Pengiriman</label>
+                            <textarea class="shadow appearance-none border rounded-lg w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all" id="address" rows="3" placeholder="Alamat Lengkap" required></textarea>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="notes">Catatan (Opsional)</label>
+                            <textarea class="shadow appearance-none border rounded-lg w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all" id="notes" rows="2" placeholder="Catatan tambahan untuk pesanan"></textarea>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline transition-all transform hover:scale-105" type="button" id="cancel-checkout">Batal</button>
+                            <button class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline flex items-center transition-all transform hover:scale-105 ripple" type="submit">
+                                <i class="fab fa-whatsapp mr-2"></i>
+                                Kirim via WhatsApp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50"></div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-indigo-600 text-white p-3 rounded-full shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 hover:bg-indigo-700 z-30">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Flying Image Container -->
+    <div id="flying-image-container"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
